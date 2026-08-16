@@ -6,6 +6,8 @@ using OllamaSharp;
 
 public static class OllamaSemanticKernelDemo
 {
+    /// Experimental feature warning code in the Microsoft Semantic Kernel SDK for .NET.
+    /// It flags preview AI connectors or APIs that may change
     [Experimental("SKEXP0070")]
     public static async Task Main(string[] args)
     {

@@ -1,0 +1,61 @@
+## ----------------------------------------------------------------------
+## .NET Build and Output Artifacts
+## ----------------------------------------------------------------------
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+bld/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# Block all bin and obj folders deeper in the project tree
+**/[Bb]in/
+**/[Oo]bj/
+
+## ----------------------------------------------------------------------
+## Visual Studio Code (VS Code) Settings
+## ----------------------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/code-workspace
+.history/
+*.code-search
+
+## ----------------------------------------------------------------------
+## Visual Studio IDE Cache & User Files
+## ----------------------------------------------------------------------
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## ----------------------------------------------------------------------
+## Secrets, Environment Variables & Local Development
+## ----------------------------------------------------------------------
+.env
+.env.*
+*.secrets.json
+appsettings.Development.json
+
+## ----------------------------------------------------------------------
+## Package Manager Artifacts
+## ----------------------------------------------------------------------
+.nuget/
+**/packages/
+*.nuget.props
+*.nuget.targets
+
+## ----------------------------------------------------------------------
+## OS Generated Files
+## ----------------------------------------------------------------------
+.DS_Store
+Thumbs.db

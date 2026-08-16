@@ -1,0 +1,11 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "OllamaHost": "http://deb-homeserver:11434",
+  "OllamaModelName": "llama3.2:3b"
+}

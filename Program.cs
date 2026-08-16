@@ -1,8 +1,8 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿﻿using System.Diagnostics.CodeAnalysis;
+using Microsoft.Extensions.Configuration;
 using Microsoft.SemanticKernel.ChatCompletion;
 using Microsoft.SemanticKernel.Connectors.Ollama;
 using OllamaSharp;
-
 
 public static class OllamaSemanticKernelDemo
 {
@@ -11,9 +11,15 @@ public static class OllamaSemanticKernelDemo
     [Experimental("SKEXP0070")]
     public static async Task Main(string[] args)
     {
+        var configuration = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appSetting.json", optional: false, reloadOnChange: false)
+            .Build();
+
+        var resourceUrl = new Uri(configuration["OllamaHost"] ?? throw new InvalidOperationException("Missing 'OllamaHost' in appSetting.json."));
+        var modelName = configuration["OllamaModelName"] ?? throw new InvalidOperationException("Missing 'OllamaModelName' in appSetting.json.");
+
         //1.- Initialize the Ollama client with the model name and the path to the model endpoint
-        var resourceUrl = new Uri("http://deb-homeserver:11434");
-        var modelName = "llama3.2:3b";
         using var ollamaClient = new OllamaApiClient(resourceUrl, modelName);
         
         //2.- Create a Chat service from Ollama client
